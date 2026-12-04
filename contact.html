@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="가상 니치 향수 브랜드 ESCALE에 제품, 브랜드·협업 또는 기타 문의를 남기는 페이지입니다. 실제 메시지는 전송되지 않습니다.">
+  <title>Contact Us — ESCALE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#hero">ESCALE</a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <ul id="main-menu" class="main-menu">
+        <li><a href="index.html#story">STORY</a></li>
+        <li><a href="index.html#collection">COLLECTION</a></li>
+        <li><a href="index.html#journey">JOURNEY</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button">다크모드</button>
+      <button class="hamburger" type="button" aria-label="메뉴 열기" aria-controls="main-menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Contact Us</h1>
+    <p>ESCALE에 대한 궁금한 점이나 전하고 싶은 이야기를 들려주세요.</p>
+    <p>실제 메시지는 전송되지 않습니다.</p>
+
+    <form id="contact-form" class="contact-form">
+      <div class="field">
+        <label for="name">Name (필수)</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email (필수)</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="inquiry-type">Inquiry Type (필수)</label>
+        <select id="inquiry-type" name="inquiry-type" required>
+          <option value="">문의 유형을 선택해 주세요.</option>
+          <option value="product">제품 문의</option>
+          <option value="collaboration">브랜드·협업 문의</option>
+          <option value="other">기타 문의</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Message (필수)</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+      <!-- JavaScript 검증과 전송 방지 처리를 연결한 뒤 제출 버튼을 활성화합니다. -->
+      <button type="submit" disabled>Send Message</button>
+    </form>
+  </main>
+
+  <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description" hidden>
+    <div class="modal-box">
+      <h2 id="modal-title">Your Message Is Ready!</h2>
+      <p id="modal-description">문의 내용이 정상적으로 확인되었습니다. 실제 메시지는 전송되지 않습니다.</p>
+      <button class="modal-close" type="button">닫기</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html#hero">ESCALE</a>
+    <p>Wear the World.</p>
+    <nav aria-label="푸터 메뉴">
+      <ul>
+        <li><a href="index.html#story">STORY</a></li>
+        <li><a href="index.html#collection">COLLECTION</a></li>
+        <li><a href="index.html#journey">JOURNEY</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </nav>
+    <p><small>© 2026 ESCALE. All rights reserved.</small></p>
+  </footer>
+</body>
+</html>
