@@ -1,1 +1,352 @@
-/* 다음 CSS 단계에서 공통 스타일과 페이지 스타일을 작성합니다. */
+/* 공통 색상과 기본 스타일 */
+:root {
+  --bg: #f6f3ee;
+  --paper: #fffdf8;
+  --ink: #262b2b;
+  --muted: #626967;
+  --accent: #344e54;
+  --line: #dedbd5;
+  --panel: #ebe7df;
+  --on-accent: #ffffff;
+  --footer-bg: #18272d;
+  --footer-text: #dae1e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+h1, h2, h3, .brand, .tagline {
+  font-family: Georgia, "Times New Roman", "Malgun Gothic", serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+h2 {
+  margin-bottom: 2rem;
+  font-size: 3rem;
+}
+
+h3 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+/* 두 페이지에서 함께 사용하는 헤더와 푸터 */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 5%;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.brand {
+  font-size: 1.5rem;
+  letter-spacing: 0.25em;
+}
+
+.main-menu, .header-actions, .site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.main-menu, .site-footer nav {
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+
+.main-menu a:hover, .site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.header-actions button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+/* 메뉴 전환은 JavaScript 단계에서 구현하며, 지금은 링크를 항상 표시합니다. */
+.hamburger {
+  display: none;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: 3rem 5%;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.site-footer small {
+  font-size: 0.875rem;
+}
+
+/* 메인 섹션의 기본 배치. 이미지는 추후 추가합니다. */
+main > section {
+  padding: 7rem 5%;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 38rem;
+}
+
+.hero h1 {
+  font-size: 6rem;
+  letter-spacing: 0.13em;
+}
+
+.tagline {
+  margin: 1rem 0 2rem;
+  font-size: 3rem;
+  font-style: italic;
+}
+
+.hero > p:not(.tagline) {
+  color: var(--muted);
+  line-height: 2.1;
+}
+
+.hero > a, .contact-cta > a {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.8rem 1.75rem;
+  border: 1px solid currentColor;
+}
+
+.hero > a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.story {
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.story > p:first-child, .collection > p:first-child {
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.story > p:not(:first-child) {
+  max-width: 48rem;
+  margin: 1rem auto;
+  color: var(--muted);
+  line-height: 2.2;
+}
+
+.collection {
+  background: var(--panel);
+}
+
+.collection > p, .collection > h2, .journey > h2 {
+  text-align: center;
+}
+
+/* Swiper 적용 전 목록 배치이며, 라이브러리 연결 단계에서 변경합니다. */
+.swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.swiper-slide {
+  padding: 2.5rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.swiper-slide > p:first-child {
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.swiper-slide > p:last-child, .journey-card p {
+  color: var(--muted);
+}
+
+.journey-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.journey-card {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-cta {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.contact-cta h2 {
+  max-width: 48rem;
+}
+
+.contact-cta > a:hover {
+  background: var(--paper);
+  color: var(--accent);
+}
+
+/* 문의 페이지 기본 배치 */
+.contact-page {
+  width: 90%;
+  max-width: 48rem;
+  margin: 5rem auto 7rem;
+}
+
+.contact-page h1 {
+  margin-bottom: 1.5rem;
+  font-size: 4rem;
+}
+
+.contact-page > p {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.contact-form {
+  margin-top: 2.5rem;
+  padding: 2.5rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.field input, .field select, .field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.field textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.contact-form > button {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 좁은 화면에서 콘텐츠가 넘치지 않도록 하는 기본 조정 */
+@media (max-width: 767px) {
+  h2 {
+    font-size: 2rem;
+  }
+
+  main > section {
+    padding: 4rem 5%;
+  }
+
+  .hero {
+    min-height: 30rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .tagline {
+    font-size: 2rem;
+  }
+
+  .swiper-wrapper, .journey-list {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-page h1 {
+    font-size: 3rem;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+}
