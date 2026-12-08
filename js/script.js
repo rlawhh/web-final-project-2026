@@ -40,3 +40,114 @@ menuButton.addEventListener('click', toggleMenu);
 menuLinks.forEach(function (link) {
   link.addEventListener('click', closeMenu);
 });
+
+// 문의 페이지에만 폼이 있으므로 요소가 있을 때 검증을 연결합니다.
+const contactForm = document.querySelector('#contact-form');
+
+if (contactForm) {
+  const fields = contactForm.querySelectorAll('[required]');
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const successModal = document.querySelector('#success-modal');
+  const modalCloseButton = document.querySelector('.modal-close');
+
+  function validateField(field) {
+    // 공백만 입력한 값도 빈 값으로 검사합니다.
+    const value = field.value.trim();
+    const errorMessage = document.querySelector('#' + field.id + '-error');
+    let message = '';
+
+    if (value === '') {
+      if (field.id === 'name') {
+        message = '이름을 입력해 주세요.';
+      } else if (field.id === 'email') {
+        message = '이메일을 입력해 주세요.';
+      } else if (field.id === 'inquiry-type') {
+        message = '문의 유형을 선택해 주세요.';
+      } else if (field.id === 'message') {
+        message = '문의 내용을 입력해 주세요.';
+      }
+    } else if (field.id === 'email') {
+      // 12주차에서 검색·AI 보완을 허용한 이메일 형식 검사입니다.
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(value)) {
+        message = '올바른 이메일 형식으로 입력해 주세요.';
+      }
+    }
+
+    errorMessage.textContent = message;
+    if (message !== '') {
+      field.classList.add('error');
+      field.setAttribute('aria-invalid', 'true');
+      errorMessage.hidden = false;
+      return false;
+    }
+
+    field.classList.remove('error');
+    field.setAttribute('aria-invalid', 'false');
+    errorMessage.hidden = true;
+    return true;
+  }
+
+  function openSuccessModal() {
+    successModal.hidden = false;
+    document.body.classList.add('modal-open');
+    modalCloseButton.focus();
+  }
+
+  function closeSuccessModal() {
+    successModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    submitButton.focus();
+  }
+
+  contactForm.addEventListener('submit', function (event) {
+    // 기본 제출을 먼저 막아 서버로 입력값을 전송하지 않습니다.
+    event.preventDefault();
+    let isValid = true;
+    let firstInvalidField = null;
+
+    fields.forEach(function (field) {
+      if (!validateField(field)) {
+        isValid = false;
+        if (firstInvalidField === null) {
+          firstInvalidField = field;
+        }
+      }
+    });
+
+    if (isValid) {
+      openSuccessModal();
+    } else {
+      firstInvalidField.focus();
+    }
+  });
+
+  fields.forEach(function (field) {
+    field.addEventListener('input', function () {
+      if (field.classList.contains('error')) {
+        validateField(field);
+      }
+    });
+  });
+
+  modalCloseButton.addEventListener('click', closeSuccessModal);
+  successModal.addEventListener('click', function (event) {
+    if (event.target === successModal) {
+      closeSuccessModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!successModal.hidden) {
+      if (event.key === 'Escape') {
+        closeSuccessModal();
+      } else if (event.key === 'Tab') {
+        // 모달의 유일한 조작 요소인 닫기 버튼에 키보드 포커스를 유지합니다.
+        event.preventDefault();
+        modalCloseButton.focus();
+      }
+    }
+  });
+
+  submitButton.disabled = false;
+}

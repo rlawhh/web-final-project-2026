@@ -10,6 +10,8 @@
   --on-accent: #ffffff;
   --footer-bg: #18272d;
   --footer-text: #dae1e1;
+  --error: #a62d26;
+  --overlay: rgba(0, 0, 0, 0.65);
 }
 
 /* 토글 시 이 변수들만 교체하여 두 페이지 전체 색상을 바꿉니다. */
@@ -24,6 +26,7 @@ body.dark-mode {
   --on-accent: #172c31;
   --footer-bg: #131315;
   --footer-text: #e2dfd9;
+  --error: #ffaba5;
   color-scheme: dark;
 }
 
@@ -335,6 +338,56 @@ main > section {
   border: 0;
   background: var(--accent);
   color: var(--on-accent);
+}
+
+.field .error {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin-top: 0.5rem;
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+/* hidden 속성이 사라진 성공 모달만 화면 위에 표시합니다. */
+.modal:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--overlay);
+  z-index: 100;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 30rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+
+.modal-box h2 {
+  font-size: 2rem;
+}
+
+.modal-close {
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 /* 좁은 화면에서 콘텐츠가 넘치지 않도록 하는 기본 조정 */
