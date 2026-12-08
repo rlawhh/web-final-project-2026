@@ -53,6 +53,11 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 좌우 등장 효과가 문서 밖으로 움직여도 가로 스크롤은 만들지 않습니다. */
+main {
+  overflow-x: clip;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -231,18 +236,88 @@ main > section {
   text-align: center;
 }
 
-/* Swiper 적용 전 목록 배치이며, 라이브러리 연결 단계에서 변경합니다. */
-.swiper-wrapper {
+.collection .swiper, .collection-controls {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.collection .swiper {
+  margin-top: 3rem;
+  --swiper-theme-color: var(--accent);
+}
+
+/* CDN을 불러오지 못한 경우에도 네 제품을 모두 읽을 수 있습니다. */
+.swiper:not(.swiper-initialized) .swiper-wrapper {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
-  margin-top: 3rem;
 }
 
 .swiper-slide {
   padding: 2.5rem;
   border: 1px solid var(--line);
   background: var(--paper);
+}
+
+.swiper-initialized .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  min-height: 18rem;
+}
+
+.collection-controls {
+  display: none;
+}
+
+.slider-ready .collection-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.collection-prev, .collection-next {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.collection-prev:hover, .collection-next:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.collection-pagination {
+  position: static;
+  width: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.collection-pagination .swiper-pagination-bullet {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+}
+
+/* AOS 연결 실패·동작 줄이기 환경에서도 본문을 항상 표시합니다. */
+[data-aos]:not(.aos-init) {
+  opacity: 1;
+  transform: none;
 }
 
 .swiper-slide > p:first-child {
@@ -454,7 +529,7 @@ body.modal-open {
     font-size: 2rem;
   }
 
-  .swiper-wrapper, .journey-list {
+  .swiper:not(.swiper-initialized) .swiper-wrapper, .journey-list {
     grid-template-columns: 1fr;
   }
 
@@ -464,5 +539,17 @@ body.modal-open {
 
   .contact-form {
     padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .swiper-wrapper {
+    transition-duration: 0s !important;
   }
 }

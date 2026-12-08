@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ESCALE은 세계 각 도시와 장소의 고유한 분위기를 향으로 표현하는 가상 니치 향수 브랜드입니다. 사계절의 여행을 향기로 만나보세요.">
   <title>ESCALE — Wear the World.</title>
-  <link rel="stylesheet" href="css/style.css?v=form-modal">
-  <script src="js/script.js?v=form-modal" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="css/style.css?v=collection-layout">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/script.js?v=collection-single" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +38,7 @@
       <a href="#collection">Explore Collection</a>
     </section>
 
-    <section id="story" class="story" aria-labelledby="story-title">
+    <section id="story" class="story" aria-labelledby="story-title" data-aos="fade-up">
       <p>Our Story</p>
       <h2 id="story-title">Every Place Has a Story.</h2>
       <p>어떤 장소는 풍경보다 그곳의 공기로 기억됩니다.</p>
@@ -47,7 +51,7 @@
     <section id="collection" class="collection" aria-labelledby="collection-title">
       <p>Collection</p>
       <h2 id="collection-title">Discover the Destinations.</h2>
-      <div class="swiper">
+      <div class="swiper" role="region" aria-label="사계절 향수 컬렉션">
         <div class="swiper-wrapper">
           <article class="swiper-slide">
             <p>Spring</p>
@@ -70,7 +74,11 @@
             <p>차가운 공기와 겨울 도시의 분위기</p>
           </article>
         </div>
-        <div class="swiper-pagination"></div>
+      </div>
+      <div class="collection-controls">
+        <button class="collection-prev" type="button" aria-label="이전 향수">‹</button>
+        <div class="swiper-pagination collection-pagination"></div>
+        <button class="collection-next" type="button" aria-label="다음 향수">›</button>
       </div>
       <!-- 제품 이미지와 최종 한 줄 설명·향 노트는 확정 후 반영합니다. -->
     </section>
@@ -78,18 +86,18 @@
     <section id="journey" class="journey" aria-labelledby="journey-title">
       <h2 id="journey-title">Scent Journey</h2>
       <div class="journey-list">
-        <article class="journey-card">
+        <article class="journey-card" data-aos="fade-right">
           <h3>Imagine — 향기로 떠나는 여행</h3>
           <p>아직 가보지 못한 곳도, 향기를 통해 상상할 수 있습니다. ESCALE이 담아낸 장소의 분위기를 느끼며 일상 속에서 새로운 여행을 시작해 보세요.</p>
         </article>
-        <article class="journey-card">
+        <article class="journey-card" data-aos="fade-left">
           <h3>Remember — 향기로 간직하는 여행</h3>
           <p>여행지의 분위기를 담은 향수와 함께 그곳의 순간을 보내보세요. 일상으로 돌아온 어느 날, 익숙한 향기가 여행의 풍경과 감정을 다시 떠올리게 할지도 모릅니다.</p>
         </article>
       </div>
     </section>
 
-    <section id="contact-cta" class="contact-cta" aria-labelledby="contact-title">
+    <section id="contact-cta" class="contact-cta" aria-labelledby="contact-title" data-aos="zoom-in">
       <h2 id="contact-title">Every Journey Begins with a Conversation.</h2>
       <p>ESCALE에 대한 궁금한 점이나 전하고 싶은 이야기를 들려주세요.</p>
       <a href="contact.html">Contact Us →</a>

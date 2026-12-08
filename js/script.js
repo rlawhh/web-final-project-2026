@@ -41,6 +41,50 @@ menuLinks.forEach(function (link) {
   link.addEventListener('click', closeMenu);
 });
 
+// 12주차의 Swiper 초기화에 화살표를 연결하고 모든 화면에서 한 장씩 표시합니다.
+const collectionSlider = document.querySelector('.collection .swiper');
+
+if (collectionSlider && typeof Swiper !== 'undefined') {
+  const swiper = new Swiper(collectionSlider, {
+    // 제품 4개를 복제하지 않고 양 끝에서 처음·마지막으로 돌아갑니다.
+    rewind: true,
+    speed: 500,
+    slidesPerView: 1,
+    spaceBetween: 16,
+    pagination: {
+      el: '.collection-pagination',
+      clickable: true
+    },
+    navigation: {
+      prevEl: '.collection-prev',
+      nextEl: '.collection-next'
+    },
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true
+    },
+    a11y: {
+      prevSlideMessage: '이전 향수',
+      nextSlideMessage: '다음 향수',
+      paginationBulletMessage: '{{index}}번 향수 보기',
+      slideLabelMessage: '전체 {{slidesLength}}개 중 {{index}}번째 향수'
+    }
+  });
+  document.querySelector('.collection').classList.add('slider-ready');
+}
+
+// AOS를 불러오지 못해도 콘텐츠를 숨기지 않으며, 문의 페이지에는 연결하지 않습니다.
+if (typeof AOS !== 'undefined') {
+  AOS.init({
+    duration: 700,
+    offset: 80,
+    once: true,
+    disable: function () {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+  });
+}
+
 // 문의 페이지에만 폼이 있으므로 요소가 있을 때 검증을 연결합니다.
 const contactForm = document.querySelector('#contact-form');
 
