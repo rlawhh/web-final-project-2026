@@ -12,6 +12,21 @@
   --footer-text: #dae1e1;
 }
 
+/* 토글 시 이 변수들만 교체하여 두 페이지 전체 색상을 바꿉니다. */
+body.dark-mode {
+  --bg: #1c1c1e;
+  --paper: #262628;
+  --ink: #f4f1eb;
+  --muted: #c0bdb8;
+  --accent: #b5cdd0;
+  --line: #626266;
+  --panel: #232325;
+  --on-accent: #172c31;
+  --footer-bg: #131315;
+  --footer-text: #e2dfd9;
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -77,6 +92,7 @@ h3 {
 
 /* 두 페이지에서 함께 사용하는 헤더와 푸터 */
 .site-header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -118,7 +134,12 @@ h3 {
   font-size: 0.875rem;
 }
 
-/* 메뉴 전환은 JavaScript 단계에서 구현하며, 지금은 링크를 항상 표시합니다. */
+.header-actions .theme-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* PC에서는 가로 메뉴를 표시하고 햄버거 버튼은 숨깁니다. */
 .hamburger {
   display: none;
 }
@@ -318,6 +339,48 @@ main > section {
 
 /* 좁은 화면에서 콘텐츠가 넘치지 않도록 하는 기본 조정 */
 @media (max-width: 767px) {
+  .site-header {
+    gap: 0.75rem;
+  }
+
+  .site-header .brand {
+    font-size: 1.25rem;
+  }
+
+  .header-actions {
+    gap: 0.5rem;
+  }
+
+  .header-actions button {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .hamburger {
+    display: inline-block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    z-index: 10;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
   h2 {
     font-size: 2rem;
   }
