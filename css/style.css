@@ -167,7 +167,7 @@ h3 {
   font-size: 0.875rem;
 }
 
-/* 메인 섹션의 기본 배치. 이미지는 추후 추가합니다. */
+/* 메인 섹션의 기본 배치 */
 main > section {
   padding: 7rem 5%;
 }
@@ -178,6 +178,9 @@ main > section {
   align-items: flex-start;
   justify-content: center;
   min-height: 38rem;
+  min-height: 85vh;
+  background: linear-gradient(90deg, rgba(28, 17, 10, 0.45), rgba(28, 17, 10, 0) 75%), url("../assets/images/hero-flight.png") center / cover;
+  color: #ffffff;
 }
 
 .hero h1 {
@@ -192,7 +195,8 @@ main > section {
 }
 
 .hero > p:not(.tagline) {
-  color: var(--muted);
+  max-width: 36rem;
+  color: #f4f1eb;
   line-height: 2.1;
 }
 
@@ -256,17 +260,31 @@ main > section {
 }
 
 .swiper-slide {
-  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  align-items: center;
   border: 1px solid var(--line);
   background: var(--paper);
 }
 
 .swiper-initialized .swiper-slide {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
   height: auto;
-  min-height: 18rem;
+}
+
+/* 이미지가 카드의 65%를 채우며, 최종 사진은 이 영역의 비율에 맞춰 제작합니다. */
+.collection-image {
+  display: block;
+  width: 100%;
+  height: 32rem;
+  object-fit: cover;
+  object-position: center;
+  background: var(--panel);
+}
+
+.collection-copy {
+  min-width: 0;
+  padding: 2rem;
 }
 
 .collection-controls {
@@ -320,7 +338,7 @@ main > section {
   transform: none;
 }
 
-.swiper-slide > p:first-child {
+.collection-copy > p:first-child {
   margin-bottom: 1rem;
   color: var(--accent);
   font-size: 0.875rem;
@@ -328,7 +346,7 @@ main > section {
   text-transform: uppercase;
 }
 
-.swiper-slide > p:last-child, .journey-card p {
+.collection-copy > p:last-child, .journey-card p {
   color: var(--muted);
 }
 
@@ -342,6 +360,13 @@ main > section {
 .journey-card {
   padding-top: 2rem;
   border-top: 1px solid var(--line);
+}
+
+.journey-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 2rem;
 }
 
 .contact-cta {
@@ -518,7 +543,27 @@ body.modal-open {
   }
 
   .hero {
-    min-height: 30rem;
+    min-height: 48rem;
+    min-height: 100vh;
+    justify-content: flex-start;
+    background-image: linear-gradient(rgba(28, 17, 10, 0.65), rgba(28, 17, 10, 0.1) 75%), url("../assets/images/hero-flight.png");
+    background-position: 75% center;
+  }
+
+  .hero > p:not(.tagline) {
+    font-size: 0.875rem;
+  }
+
+  .swiper-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-image {
+    height: 24rem;
+  }
+
+  .collection-copy {
+    padding: 2rem;
   }
 
   .hero h1 {
