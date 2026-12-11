@@ -346,8 +346,14 @@ main > section {
   text-transform: uppercase;
 }
 
-.collection-copy > p:last-child, .journey-card p {
+.collection-copy > p:not(:first-child), .journey-card p {
   color: var(--muted);
+}
+
+.scent-notes {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.8;
 }
 
 .journey-list {
