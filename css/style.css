@@ -1,4 +1,3 @@
-/* 공통 색상과 기본 스타일 */
 :root {
   --bg: #f6f3ee;
   --paper: #fffdf8;
@@ -14,7 +13,6 @@
   --overlay: rgba(0, 0, 0, 0.65);
 }
 
-/* 토글 시 이 변수들만 교체하여 두 페이지 전체 색상을 바꿉니다. */
 body.dark-mode {
   --bg: #1c1c1e;
   --paper: #262628;
@@ -53,7 +51,6 @@ body {
   overflow-wrap: break-word;
 }
 
-/* 좌우 등장 효과가 문서 밖으로 움직여도 가로 스크롤은 만들지 않습니다. */
 main {
   overflow-x: clip;
 }
@@ -98,7 +95,6 @@ h3 {
   font-size: 1.75rem;
 }
 
-/* 두 페이지에서 함께 사용하는 헤더와 푸터 */
 .site-header {
   position: relative;
   display: flex;
@@ -147,7 +143,6 @@ h3 {
   color: var(--bg);
 }
 
-/* PC에서는 가로 메뉴를 표시하고 햄버거 버튼은 숨깁니다. */
 .hamburger {
   display: none;
 }
@@ -167,7 +162,6 @@ h3 {
   font-size: 0.875rem;
 }
 
-/* 메인 섹션의 기본 배치 */
 main > section {
   padding: 7rem 5%;
 }
@@ -177,7 +171,6 @@ main > section {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-height: 38rem;
   min-height: 85vh;
   background: linear-gradient(90deg, rgba(28, 17, 10, 0.45), rgba(28, 17, 10, 0) 75%), url("../assets/images/hero-flight.png") center / cover;
   color: #ffffff;
@@ -252,7 +245,6 @@ main > section {
   --swiper-theme-color: var(--accent);
 }
 
-/* CDN을 불러오지 못한 경우에도 네 제품을 모두 읽을 수 있습니다. */
 .swiper:not(.swiper-initialized) .swiper-wrapper {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -272,7 +264,6 @@ main > section {
   height: auto;
 }
 
-/* 이미지가 카드의 65%를 채우며, 최종 사진은 이 영역의 비율에 맞춰 제작합니다. */
 .collection-image {
   display: block;
   width: 100%;
@@ -332,7 +323,6 @@ main > section {
   background: var(--accent);
 }
 
-/* AOS 연결 실패·동작 줄이기 환경에서도 본문을 항상 표시합니다. */
 [data-aos]:not(.aos-init) {
   opacity: 1;
   transform: none;
@@ -389,7 +379,6 @@ main > section {
   color: var(--accent);
 }
 
-/* 문의 페이지 기본 배치 */
 .contact-page {
   width: 90%;
   max-width: 48rem;
@@ -451,21 +440,29 @@ main > section {
 }
 
 .field-error {
+  display: none;
   margin-top: 0.5rem;
   color: var(--error);
   font-size: 0.875rem;
 }
 
-/* hidden 속성이 사라진 성공 모달만 화면 위에 표시합니다. */
-.modal:not([hidden]) {
+.field-error.open {
+  display: block;
+}
+
+.modal {
+  display: none;
   position: fixed;
   inset: 0;
-  display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
   background: var(--overlay);
   z-index: 100;
+}
+
+.modal.open {
+  display: flex;
 }
 
 .modal-box {
@@ -496,7 +493,6 @@ body.modal-open {
   overflow: hidden;
 }
 
-/* 좁은 화면에서 콘텐츠가 넘치지 않도록 하는 기본 조정 */
 @media (max-width: 767px) {
   .site-header {
     gap: 0.75rem;
@@ -549,7 +545,6 @@ body.modal-open {
   }
 
   .hero {
-    min-height: 48rem;
     min-height: 100vh;
     justify-content: flex-start;
     background-image: linear-gradient(rgba(28, 17, 10, 0.65), rgba(28, 17, 10, 0.1) 75%), url("../assets/images/hero-flight.png");
@@ -566,10 +561,6 @@ body.modal-open {
 
   .collection-image {
     height: 24rem;
-  }
-
-  .collection-copy {
-    padding: 2rem;
   }
 
   .hero h1 {
